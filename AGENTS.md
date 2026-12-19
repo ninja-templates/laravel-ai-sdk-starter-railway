@@ -6,8 +6,8 @@ SDK on Railway; keep it runnable, minimal, and honest.
 
 ## Stack (pinned — do not bump majors casually)
 
-PHP **8.5.13** (digest pinned, via `php:8.5.13-fpm-alpine@sha256:087c0ac7…` in the Dockerfile)
-+ Laravel **13.40.0** + Laravel AI SDK **1.3.0** + PostgreSQL 18.7 + pgvector 0.8.7
+PHP **8.5.14** (digest pinned, via `php:8.5.14-fpm-alpine@sha256:4507451e…` in the Dockerfile; 8.5.14 is the 2026-12-17 security release)
++ Laravel **13.40.0** + Laravel AI SDK **1.3.0** + PostgreSQL 18.7 + pgvector 1.0.0 (built from the official v1.0.0 tag; PGDG had no 1.0.0 package on 2026-12-08)
 (own image, docker/postgres/: official image pinned by digest
 + PGDG; SQLite only for local parity testing) + nginx
 (Alpine). Versions verified 2026-11-10 — Packagist for
@@ -45,8 +45,8 @@ healthcheck, zero required env vars at deploy.
 
 - `Dockerfile` — multi-stage, copied from the sibling
   security-hardened Laravel starter. Build stage:
-  `php:8.5.13-cli-alpine@sha256:5778fd0b…` + Composer, installs deps. Runtime
-  stage: `php:8.5.13-fpm-alpine@sha256:087c0ac7…` + nginx, no build tools, runs
+  `php:8.5.14-cli-alpine@sha256:755185a2…` + Composer, installs deps. Runtime
+  stage: `php:8.5.14-fpm-alpine@sha256:4507451e…` + nginx, no build tools, runs
   as `www-data`. php-fpm + nginx on purpose: mod_php runs the
   interpreter inside the web server, so the php2shell exploit
   runs before application code — never use it.
@@ -158,7 +158,7 @@ composer audit         # must be clean before any release
   `GEMINI_API_KEY`) to make the demo call a real model. All are
   optional: without one, the demo reports `configured: false`.
 - The Dockerfile is the PHP pin: Railway builds the exact
-  `php:8.5.13-fpm-alpine` image. If that tag ever disappears from
+  `php:8.5.14-fpm-alpine` image. If that tag ever disappears from
   Docker Hub, the build fails loudly instead of silently using a
   different PHP — that is the intended behaviour.
 - Live deploy verified end to end 2026-11-25: fresh zero-input
